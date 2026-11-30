@@ -1,0 +1,62 @@
+
+<!DOCTYPE html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Paroles ievade</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/slopstyle.css') }}">
+</head>
+<body>
+
+    <div class="background">
+        <div class="glow glow-1"></div>
+        <div class="glow glow-2"></div>
+
+        <div class="container">
+            <div class="card">
+                <div class="icon">Logs uz brīvību</div>
+
+                    {% if result is none %}
+                    <div class="result">
+                        <h2> Ievadiet paroli. </h2>
+                    </div>
+                    {% endif %}
+
+                    {% if result is not none %}
+                    <div class="result">
+                        <h2>{{ result }}</h2>
+                    </div>
+                    {% endif %}
+
+                <p>Parole jāievada šeit, citādi paliksi te uz mūžu.</p>
+
+                <form action="{{ url_for('exit') }}" method="POST">
+
+                    <label for="password">Tava parole</label>
+                    <input
+                            type="text"
+                            id="password"
+                            name="password"
+                            placeholder="Ievadi paroli..."
+                            required
+                    >
+
+                    <button type="submit">
+                        Nosūtīt
+                        <span>→</span>
+                    </button>
+
+                </form>
+
+
+
+
+            </div>
+
+        </div>
+    </div>
+
+</body>
+</html>

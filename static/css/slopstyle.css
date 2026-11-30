@@ -1,0 +1,186 @@
+/* SKOLOTĀJ ĶEMPELI! ŠIS IR JŪSU CSS AR VISIEM TIEM ORIĢINĀLAJIEM KOMENTĀRIEM! 
+ES JŪS CIENU UN NELIETOJU KONTROLDARBOS ROBOTIŅUS! */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Constantia', serif;
+    min-height: 100vh;
+    background: #080b18;
+    color: white;
+    overflow-x: hidden;
+}
+
+.background {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+    background-image: url('/static/images/outside.png');
+    background-size: cover;
+}
+
+.glow {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(100px);
+    opacity: 0.7;
+    pointer-events: none;
+}
+
+.glow-1 {
+    width: 400px;
+    height: 400px;
+    background: #006a44;
+    top: -100px;
+    left: -100px;
+}
+
+.glow-2 {
+    width: 350px;
+    height: 350px;
+    background: #fdb913;
+    bottom: -100px;
+    right: -80px;
+}
+
+/* Main container */
+.container {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    padding: 20px;
+}
+
+/* Calculator card */
+.card {
+    width: 100%;
+    max-width: 420px;
+    padding: 40px;
+    border-radius: 25px;
+
+    background: rgba(2, 43, 6, 0.448);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+
+    box-shadow:
+        0 0 30px rgba(105, 60, 255, 0.2),
+        0 0 80px rgba(0, 191, 255, 0.08);
+}
+
+/* Title */
+.icon {
+    text-align: center;
+    font-size: 30px;
+    font-weight: bold;
+    margin-bottom: 35px;
+
+    background: linear-gradient(90deg, #fbff00, #d9ff00);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* Labels */
+label {
+    display: block;
+    margin-bottom: 10px;
+    margin-top: 20px;
+    color: #c7c9e5;
+    font-size: 14px;
+}
+
+/* Inputs and select */
+input,
+select {
+    width: 100%;
+    padding: 14px;
+    border-radius: 12px;
+
+    border: 1px solid rgba(255,255,255,0.15);
+    background: rgba(10, 15, 35, 0.8);
+
+    color: white;
+    font-size: 16px;
+    outline: none;
+
+    transition: 0.3s;
+}
+
+input:focus,
+select:focus {
+    border-color: #8b5cf6;
+    box-shadow: 0 0 15px rgba(139, 92, 246, 0.4);
+}
+
+/* Button */
+button {
+    width: 100%;
+    margin-top: 30px;
+    padding: 15px;
+
+    border: none;
+    border-radius: 12px;
+
+    background: linear-gradient(90deg, #006e12, #ffd900);
+    color: white;
+
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+
+    transition: 0.3s;
+}
+
+button span {
+    margin-left: 8px;
+}
+
+button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 0 25px rgba(112, 72, 255, 0.6);
+}
+
+/* Result */
+.result {
+    margin-top: 25px;
+    padding: 20px;
+    border-radius: 12px;
+
+    background: rgba(0, 191, 255, 0.08);
+    border: 1px solid rgba(0, 191, 255, 0.3);
+
+    text-align: center;
+}
+
+.result p {
+    color: #aab3d1;
+    margin-bottom: 10px;
+}
+
+.result h2 {
+    color: #00d4ff;
+    font-size: 28px;
+    overflow-wrap: anywhere;
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+    .card {
+        padding: 25px;
+    }
+
+    .icon {
+        font-size: 26px;
+    }
+}
